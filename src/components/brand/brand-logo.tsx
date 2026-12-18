@@ -39,9 +39,7 @@ export function BrandLogo({ className, variant = "dark" }: BrandLogoProps) {
         <span className={cn("font-display text-[1.35rem] tracking-tight sm:text-[1.5rem]", isLight ? "text-white" : "text-primary")}>
           PARKLEY
         </span>
-        <span className={cn("mt-1 text-[0.6rem] font-semibold tracking-[0.42em] sm:text-[0.65rem]", isLight ? "text-white/80" : "text-ink/65")}>
-          TILES · LAHORE
-        </span>
+        <span className={cn("mt-1 text-xs font-medium", isLight ? "text-white/80" : "text-ink/65")}>Clay tiles, Lahore</span>
       </span>
     </span>
   )

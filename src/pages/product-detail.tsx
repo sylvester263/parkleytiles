@@ -1,6 +1,7 @@
 import { RelatedPosts } from "@/components/blog/related-posts"
 import { keywordsOf } from "@/lib/related-content"
 import { useDocumentHead } from "@/hooks/use-document-head"
+import { BASE_SITE_URL } from "@/lib/site"
 import { JsonLd } from "@/components/seo/json-ld"
 import { useCategories } from "@/hooks/use-categories"
 import { getCategoryAncestors } from "@/lib/category-tree"
@@ -101,6 +102,9 @@ export function ProductDetail() {
               product.size ? `, size ${product.size}` : ""
             }. See photos and request a free sample.`,
           path: `/products/${product.slug}`,
+          // No copy of its own on this site yet: the shared description also
+          // lives on pakclay.com, so point Google at that page.
+          canonicalUrl: product.has_site_content ? undefined : `${BASE_SITE_URL}/products/${product.slug}`,
           image: shareImage(product.cover_image_url ?? product.product_images[0]?.image_url, 630),
           imageAlt: product.seo?.image_alt || product.name,
           type: "product",

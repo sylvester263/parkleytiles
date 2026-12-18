@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { supabase } from "@/lib/supabase"
+import { BASE_SITE_KEY, SITE_KEY } from "@/lib/site"
 import type { ProductDetail, ProductSeo } from "@/types/product"
 
 interface UseProductResult {
@@ -62,8 +63,33 @@ export function useProduct(slug: string | undefined): UseProductResult {
               .maybeSingle()
             if (!seoRes.error && seoRes.data) seo = seoRes.data as unknown as ProductSeo
           }
+          // This site's own copy (per-site SEO), laid over the shared copy.
+          // Missing table or no row: keep the shared copy.
+          let description = rest.description
+          let hasSiteContent = SITE_KEY === BASE_SITE_KEY
+          if (supabase && SITE_KEY !== BASE_SITE_KEY) {
+            const siteRes = await supabase
+              .from("product_site_content")
+              .select("description, seo_title, meta_description, faqs, image_alt")
+              .eq("product_id", rest.id)
+              .eq("site_key", SITE_KEY)
+              .maybeSingle()
+            const own = !siteRes.error ? (siteRes.data as (ProductSeo & { description: string | null }) | null) : null
+            if (own) {
+              if (own.description?.trim()) {
+                description = own.description
+                hasSiteContent = true
+              }
+              seo = {
+                seo_title: own.seo_title || seo?.seo_title || null,
+                meta_description: own.meta_description || seo?.meta_description || null,
+                faqs: own.faqs?.length ? own.faqs : (seo?.faqs ?? null),
+                image_alt: own.image_alt || seo?.image_alt || null,
+              }
+            }
+          }
           if (cancelled) return
-          setProduct({ ...rest, category_name: categories?.name ?? null, seo })
+          setProduct({ ...rest, description, category_name: categories?.name ?? null, seo, has_site_content: hasSiteContent })
         }
         setIsLoading(false)
       })

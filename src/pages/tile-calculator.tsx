@@ -19,11 +19,11 @@ export function TileCalculatorPage() {
             Home
           </Link>
           <ChevronRightIcon className="size-3" />
-          <span className="text-ink">Tile Calculator</span>
+          <span className="text-ink">Tile calculator</span>
         </nav>
         <div className="grid gap-10 lg:grid-cols-[1fr_28rem]">
           <div>
-            <h1 className="font-display text-4xl leading-tight text-ink sm:text-5xl">Tile Calculator</h1>
+            <h1 className="font-display text-4xl leading-tight text-ink sm:text-5xl">Tile calculator</h1>
             <p className="mt-4 max-w-xl text-muted-foreground">
               Measure the floor, wall or roof area in feet, choose a tile size, and we'll work out how many tiles you need. We add 10% for
               cutting and breakage, which is standard practice for clay tiles.

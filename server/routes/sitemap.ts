@@ -1,7 +1,7 @@
 import { createClient } from "@supabase/supabase-js"
 import type { Request as ExpressRequest, Response as ExpressResponse } from "express"
 import { sendFetchResponse } from "../lib/fetch-adapter.js"
-import { getSiteUrl } from "../lib/site.js"
+import { BASE_SITE_KEY, getSiteKey, getSiteUrl } from "../lib/site.js"
 
 // Express route handler for GET /sitemap.xml.
 //
@@ -63,7 +63,7 @@ async function buildSitemapXml(): Promise<string> {
     const [{ data: categories }, { data: products }, { data: posts }, { data: videos }] = await Promise.all([
       client.from("categories").select("id, slug, parent_id"),
       client.from("products").select("slug, created_at, category_id"),
-      client.from("blog_posts").select("slug, published_at").eq("status", "published"),
+      client.from("blog_posts").select("slug, published_at").eq("status", "published").eq("site_key", getSiteKey()),
       client.from("videos").select("id").limit(1),
     ])
 
@@ -94,7 +94,23 @@ async function buildSitemapXml(): Promise<string> {
       if (products && total(c.id) === 0) continue
       entries.push({ path: `/categories/${c.slug}` })
     }
+    // A product page belongs in this sitemap only when this site has its own
+    // copy for it; otherwise its canonical points at pakclay.com (per-site SEO).
+    let ownProducts: Set<string> | null = null
+    if (getSiteKey() !== BASE_SITE_KEY) {
+      const { data: own } = await client
+        .from("product_site_content")
+        .select("product_id, description, products!inner(slug)")
+        .eq("site_key", getSiteKey())
+        .not("description", "is", null)
+      ownProducts = new Set(
+        ((own ?? []) as unknown as { products: { slug: string } | { slug: string }[] }[]).flatMap((r) =>
+          Array.isArray(r.products) ? r.products.map((x) => x.slug) : [r.products.slug],
+        ),
+      )
+    }
     for (const p of products ?? []) {
+      if (ownProducts && !ownProducts.has(p.slug)) continue
       entries.push({ path: `/products/${p.slug}`, lastmod: p.created_at?.slice(0, 10) })
     }
     for (const post of posts ?? []) {

@@ -25,7 +25,7 @@ const STATIC_SLIDES: Slide[] = [
   {
     key: "roof",
     eyebrow: "Lahore & Islamabad showrooms",
-    title: "Clay Tiles for Roofs, Floors & Walls",
+    title: "Clay tiles for roofs, floors and walls",
     tagline: "Khaprail, terracotta, jali and outdoor tiles, made in Lahore since 1982. Free samples on WhatsApp.",
     cta: { label: "Explore Categories", to: "/categories" },
     image: { kind: "static", jpg: HERO_IMAGE_JPG, srcSet: HERO_IMAGE_WEBP_SRCSET, width: HERO_IMAGE_WIDTH, height: HERO_IMAGE_HEIGHT },
@@ -33,7 +33,7 @@ const STATIC_SLIDES: Slide[] = [
   {
     key: "craft",
     eyebrow: "Factory direct",
-    title: "Crafted From Local Clay",
+    title: "Crafted from local clay",
     tagline: "Shaped, dried and kiln-fired in our own Lahore workshop, then loaded straight onto your truck.",
     cta: { label: "Our Story", to: "/about" },
     image: {
@@ -110,7 +110,7 @@ export function HomeHero() {
                   height={slide.image.height}
                   fetchPriority={i === 0 ? "high" : "low"}
                   loading={i === 0 ? "eager" : "lazy"}
-                  className={cn("h-full w-full object-cover transition-transform duration-[7000ms] ease-out", isActive && !reducedMotion && "scale-105")}
+                  className="h-full w-full object-cover"
                 />
               </picture>
             ) : (
@@ -118,8 +118,8 @@ export function HomeHero() {
             )}
             <div className="absolute inset-0 bg-gradient-to-r from-[#0d1f38]/85 via-[#0d1f38]/45 to-transparent" />
             <div className="absolute inset-0 mx-auto flex max-w-7xl items-center px-4 sm:px-6">
-              <div className={cn("flex max-w-xl flex-col items-start transition-all duration-700", isActive ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")}>
-                <span className="rounded-full bg-white/15 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.18em] text-white uppercase backdrop-blur-sm">{slide.eyebrow}</span>
+              <div className={cn("flex max-w-xl flex-col items-start transition-[opacity,transform] duration-500", isActive ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")}>
+                <span className="rounded-md bg-white/15 px-3 py-1 text-sm font-medium text-white">{slide.eyebrow}</span>
                 {i === 0 ? (
                   <h1 className="mt-5 font-display text-4xl leading-[1.05] text-white sm:text-5xl lg:text-6xl">{slide.title}</h1>
                 ) : (
@@ -167,7 +167,7 @@ export function HomeHero() {
               aria-current={i === active}
               className="group flex h-6 items-center outline-none focus-visible:ring-2 focus-visible:ring-white/70"
             >
-              <span className={cn("block h-[3px] rounded-full transition-all", i === active ? "w-12 bg-white" : "w-7 bg-white/45 group-hover:bg-white/70")} />
+              <span className={cn("block h-[3px] rounded-full transition-colors", i === active ? "w-12 bg-white" : "w-7 bg-white/45 group-hover:bg-white/70")} />
             </button>
           ))}
         </div>

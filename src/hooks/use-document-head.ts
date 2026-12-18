@@ -28,6 +28,8 @@ export interface DocumentHeadOptions {
   description: string
   /** Path only, e.g. "/products/flat-tile" — used for canonical + og:url. */
   path: string
+  /** Full canonical URL when it is not this site's own page (per-site SEO: points at the base site). */
+  canonicalUrl?: string
   /** ABSOLUTE url of a real per-page photo when one exists; falls back to the site's hero photo. */
   image?: string | null
   /** Alt text for the share image (og:image:alt / twitter:image:alt). */
@@ -107,13 +109,13 @@ export function useDocumentHead(options: DocumentHeadOptions | null) {
   const key = options ? JSON.stringify(options) : "null"
   useEffect(() => {
     if (!options) return
-    const { title, fullTitle, description, path, image, imageAlt, type = "website", noindex, article, product } = options
+    const { title, fullTitle, description, path, canonicalUrl, image, imageAlt, type = "website", noindex, article, product } = options
     const finalTitle = fullTitle ? title : `${title} | ${SITE_NAME}`
     const url = `${SITE_URL}${path}`
     const resolvedImage = image || DEFAULT_OG_IMAGE
 
     document.title = finalTitle
-    upsertCanonical(url)
+    upsertCanonical(canonicalUrl || url)
     upsertMetaByName("description", description)
     upsertMetaByProperty("og:title", finalTitle)
     upsertMetaByProperty("og:description", description)

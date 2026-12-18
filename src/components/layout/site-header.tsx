@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, NavLink, useLocation } from "react-router-dom"
-import { CalculatorIcon, MapPinIcon, PhoneIcon, SearchIcon, SparklesIcon, XIcon } from "lucide-react"
+import { CalculatorIcon, MapPinIcon, PhoneIcon, MessageCircleIcon, SearchIcon, XIcon } from "lucide-react"
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils"
 const QUICK_LINK_LIMIT = 8
 
 /**
- * icestoneceramica.com header: a white row (logo · search · call / stores /
+ * icestoneceramica.com header: a white row (logo, search, call, stores,
  * calculator) above a solid blue bar holding the "All Tiles" mega menu and
  * quick links to every root category that has products. Both rows stick.
  */
@@ -80,7 +80,7 @@ export function SiteHeader() {
             onClick={openChatPanel}
             className="hidden flex-col items-center gap-0.5 rounded-lg px-2.5 py-1.5 text-[0.7rem] font-medium text-ink hover:bg-muted hover:text-primary lg:flex"
           >
-            <SparklesIcon className="size-5" />
+            <MessageCircleIcon className="size-5" />
             Ask AI
           </button>
           <button

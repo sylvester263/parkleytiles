@@ -7,7 +7,7 @@ import { SUB_BRANDS } from "@/lib/sub-brands"
 import { useLinkableCategories } from "@/hooks/use-linkable-categories"
 import { getCategoryChildren, getRootCategories } from "@/lib/category-tree"
 
-const COPYRIGHT = `© ${new Date().getFullYear()} Parkley Tiles · Part of PAKTILES.COM. All rights reserved.`
+const COPYRIGHT = `© ${new Date().getFullYear()} Parkley Tiles, part of PAKTILES.COM. All rights reserved.`
 
 /**
  * Dark footer (icestoneceramica.com): brand + four link columns, then a
@@ -102,7 +102,7 @@ export function SiteFooter() {
 
         {roots.length > 0 && (
           <div className="mt-12 border-t border-white/10 pt-10">
-            <p className="text-xs font-bold tracking-[0.2em] text-primary-on-dark uppercase">Browse all tiles</p>
+            <p className="text-sm font-medium text-primary-on-dark">Browse all tiles</p>
             <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
               {roots.map((root) => {
                 const children = getCategoryChildren(categories, root.id)

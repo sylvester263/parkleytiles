@@ -14,20 +14,21 @@ interface CategoryHeroProps {
 export function CategoryHero({ eyebrow, title, description, links = [] }: CategoryHeroProps) {
   return (
     <section className="relative overflow-hidden rounded-2xl bg-primary px-6 py-9 text-white sm:px-10 sm:py-11">
-      <span aria-hidden="true" className="pointer-events-none absolute -top-16 -right-10 size-72 rounded-[2.5rem] border-[28px] border-white/[0.06] rotate-12" />
-      <span aria-hidden="true" className="pointer-events-none absolute -right-24 -bottom-24 size-72 rounded-[2.5rem] border-[28px] border-white/[0.05] rotate-12" />
-      <p className="relative text-xs font-bold tracking-[0.2em] text-white/75 uppercase">{eyebrow}</p>
+      {/* Signature: grout lines from the logo's tile grid, fading in from the right. */}
+      <span aria-hidden="true" className="grout-grid pointer-events-none absolute inset-y-0 right-0 w-1/2" />
+      <p className="relative text-sm font-medium text-white/80">{eyebrow}</p>
       <h1 className="relative mt-3 max-w-3xl font-display text-[2rem] leading-[1.1] sm:text-[2.6rem]">{title}</h1>
       {description && <p className="relative mt-4 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-[0.95rem]">{description}</p>}
       {links.length > 0 && (
-        <nav aria-label={`${title} subcategories`} className="relative mt-4 flex max-w-3xl flex-wrap gap-x-1 gap-y-1.5 text-sm">
-          {links.map((l, i) => (
-            <span key={l.to} className="flex items-center gap-1">
-              {i > 0 && <span className="text-white/50">·</span>}
-              <Link to={l.to} className="font-medium underline decoration-white/50 underline-offset-4 hover:decoration-white">
-                {l.label}
-              </Link>
-            </span>
+        <nav aria-label={`${title} subcategories`} className="relative mt-5 flex max-w-3xl flex-wrap gap-2 text-sm">
+          {links.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="rounded-md border border-white/25 px-3 py-1.5 font-medium transition-colors hover:border-white/60 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:outline-none"
+            >
+              {l.label}
+            </Link>
           ))}
         </nav>
       )}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { supabase } from "@/lib/supabase"
+import { SITE_KEY } from "@/lib/site"
 import type { BlogPostWithFaqs } from "@/types/blog"
 
 interface UseBlogPostResult {
@@ -35,6 +36,7 @@ export function useBlogPost(slug: string | undefined): UseBlogPostResult {
       .select(COLUMNS)
       .eq("slug", slug)
       .eq("status", "published")
+      .eq("site_key", SITE_KEY)
       .order("sort_order", { referencedTable: "blog_faqs", ascending: true })
       .maybeSingle()
       .then(({ data, error: queryError }) => {

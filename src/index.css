@@ -22,7 +22,7 @@
        headings, Google Sans (clayrooftiles build) for everything else. */
     --font-heading: 'Google Sans Variable', 'Google Sans', ui-sans-serif, system-ui, sans-serif;
     --font-sans: 'Google Sans Variable', 'Google Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Gilroy', 'Google Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Google Sans Variable', 'Google Sans', ui-sans-serif, system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -161,6 +161,12 @@
 }
 
 @layer base {
+  /* Parkley polish (unslop, 2026-12-19): display headings in Google Sans at
+     600 with slight negative tracking, instead of an 800 ExtraBold. */
+  .font-display {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
   * {
     @apply border-border outline-ring/50;
     }
@@ -234,7 +240,7 @@
 /* Big, bold home-page section titles (stile.com.pk: ~48px semi-bold). */
 @utility home-title {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 2.125rem;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -246,7 +252,7 @@
 /* Quiet inner-page titles (rhoback.com: medium weight, generous size). */
 @utility page-title {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 2rem;
   line-height: 1.12;
   letter-spacing: -0.01em;
@@ -295,4 +301,16 @@ picture {
 
 [data-slot="button"] {
   border-radius: 0.25rem;
+}
+
+/* Signature (unslop direction, 2026-12-19): the grout lines of the logo's
+   tile grid, a 48px grid of hairlines that fades in from the right. Used only
+   behind the category title box. */
+@utility grout-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: right top;
+  mask-image: linear-gradient(to left, black, transparent);
 }

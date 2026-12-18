@@ -67,6 +67,8 @@ export interface ProductDetail {
   product_attributes: ProductAttributeRow[]
   /** SEO fields (scripts/sql/2026-11-27-product-seo.sql). Absent until the migration runs. */
   seo?: ProductSeo | null
+  /** True when this site has its own copy for the product (product_site_content). */
+  has_site_content?: boolean
 }
 
 export interface ProductSeo {

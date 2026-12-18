@@ -15,11 +15,11 @@ export function CalculatorBand() {
       <div className="absolute inset-0 bg-gradient-to-r from-[#0b1626] via-[#0b1626]/85 to-[#0b1626]/50" />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_26rem] lg:items-center lg:py-20">
         <div>
-          <p className="text-xs font-bold tracking-[0.2em] text-primary-on-dark uppercase">Tile calculator</p>
+          <p className="text-sm font-medium text-primary-on-dark">Tile calculator</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.08] sm:text-5xl">
-            Calculate Tiles in Seconds.
+            Work out your tiles in seconds
             <br />
-            <span className="text-primary-on-dark">Buy the Right Amount.</span>
+            <span className="text-primary-on-dark">and buy the right amount</span>
           </h2>
           <p className="mt-5 max-w-lg text-white/85">Know exactly how many tiles you need for your room, roof or courtyard. Save money and cut waste.</p>
           <div className="mt-8 flex flex-wrap gap-3">

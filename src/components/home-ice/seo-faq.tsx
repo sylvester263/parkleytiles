@@ -28,9 +28,9 @@ export function SeoArticle() {
   return (
     <section className="bg-white py-14 sm:py-16" aria-labelledby="tiles-guide">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <p className="text-center text-xs font-bold tracking-[0.2em] text-primary uppercase">Tiles in Pakistan</p>
+        <p className="text-center text-sm font-medium text-primary">Tiles in Pakistan</p>
         <h2 id="tiles-guide" className="mt-2 text-center font-display text-[1.75rem] leading-tight text-ink sm:text-[2.1rem]">
-          Clay, Terracotta &amp; Khaprail Tiles from Lahore
+          Clay, terracotta and khaprail tiles from Lahore
         </h2>
         <div className={cn("relative mt-8 overflow-hidden text-[0.95rem] leading-relaxed text-ink/80", !open && "max-h-[22rem]")}>
           <h3 className="text-lg font-bold text-ink">Trusted tile maker in Lahore since 1982</h3>
@@ -152,7 +152,7 @@ export function HomeFaq() {
       <JsonLd data={FAQ_JSON_LD} />
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <h2 id="home-faq" className="text-center font-display text-[1.75rem] leading-tight text-ink sm:text-[2.1rem]">
-          Tiles in Pakistan: Your Questions Answered
+          Tiles in Pakistan: your questions answered
         </h2>
         <Accordion className="mt-8 flex flex-col gap-3" defaultValue={["faq-0"]}>
           {FAQS.map((f, i) => (

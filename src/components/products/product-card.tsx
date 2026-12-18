@@ -27,7 +27,7 @@ interface ProductCardProps {
 }
 
 // icestoneceramica.com listing card: white rounded card, photo on top with
-// small badges, an uppercase spec line, the name, then "Get a sample" and a
+// small badges, a quiet size line, the name, then "Get a sample" and a
 // round arrow button. No price (prices are quoted directly, as on pakclay.com).
 export function ProductCard({ product }: ProductCardProps) {
   const isNew = isNewArrival(product)
@@ -41,21 +41,21 @@ export function ProductCard({ product }: ProductCardProps) {
               alt={imageAlt(product.cover_image_url, product.name)}
               width={320}
               height={320}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover/link:scale-105"
+              className="h-full w-full object-cover"
             />
           )}
           <div className="absolute top-3 left-3 flex gap-1.5">
             {isNew && (
-              <Badge className="h-auto rounded-md bg-clay px-2 py-1 text-[0.62rem] font-bold tracking-wide text-clay-foreground uppercase">New</Badge>
+              <Badge className="h-auto rounded-md bg-clay px-2 py-0.5 text-xs font-medium text-clay-foreground">New</Badge>
             )}
             {product.is_featured && (
-              <Badge className="h-auto rounded-md bg-primary px-2 py-1 text-[0.62rem] font-bold tracking-wide text-white uppercase">Bestseller</Badge>
+              <Badge className="h-auto rounded-md bg-white px-2 py-0.5 text-xs font-medium text-ink">Bestseller</Badge>
             )}
           </div>
         </div>
         <div className="flex flex-1 flex-col px-4 pt-3.5">
           {product.size && (
-            <p className="text-[0.68rem] font-semibold tracking-[0.08em] text-muted-foreground uppercase">{product.size.replace(/\s*X\s*/i, "×")} inch</p>
+            <p className="text-xs text-muted-foreground tabular-nums">{product.size.replace(/\s*X\s*/i, "×")} inch</p>
           )}
           <h3 className="mt-1 line-clamp-2 text-[0.93rem] leading-snug font-semibold text-ink group-hover/link:text-primary">{product.name}</h3>
         </div>

@@ -6,3 +6,11 @@
 export function getSiteUrl(): string {
   return (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://parkleytiles.com").replace(/\/+$/, "")
 }
+
+// Per-site SEO (scripts/sql/2026-12-19-per-site-seo.sql): which storefront
+// this server is. Same variable the client build reads.
+export function getSiteKey(): string {
+  return (process.env.SITE_KEY || process.env.VITE_SITE_KEY || "parkley").trim()
+}
+export const BASE_SITE_KEY = "pakclay"
+export const BASE_SITE_URL = "https://pakclay.com"

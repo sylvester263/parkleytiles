@@ -24,7 +24,7 @@ export function ExploreCategories() {
   )
   return (
     <ThreeUpSection
-      title="Explore Categories"
+      title="Explore categories"
       intro="Clay, terracotta, concrete and stone tiles for roofs, floors, walls and outdoor spaces."
       cards={cards}
       isLoading={isLoading || coversLoading}
@@ -71,7 +71,7 @@ export function ShopForEverySpace() {
 
   return (
     <ThreeUpSection
-      title="Shop Tiles for Every Space"
+      title="Shop tiles for every space"
       intro="Kitchens, bathrooms, living rooms, outdoor floors and pools: start from the room you're finishing."
       cards={cards}
       isLoading={lifestyleLoading || isLoading || coversLoading}
@@ -126,7 +126,7 @@ export function ShopByDesign() {
 
   return (
     <ThreeUpSection
-      title="Shop by Design"
+      title="Shop by design"
       intro="Pick the look first: terracotta, khaprail, mosaic, jali, concrete and stone."
       cards={cards}
       isLoading={isLoading || coversLoading}

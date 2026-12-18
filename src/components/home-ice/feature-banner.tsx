@@ -24,7 +24,7 @@ export function FeatureBanner() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <Link to={to} className="group relative block h-[380px] overflow-hidden rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/60 sm:h-[460px] lg:h-[540px]">
           {image ? (
-            <StorageImage src={image} alt="" width={1400} height={700} className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.5s] group-hover:scale-[1.03]" />
+            <StorageImage src={image} alt="" width={1400} height={700} className="absolute inset-0 h-full w-full object-cover" />
           ) : (
             <picture>
               <source srcSet={HERITAGE_IMAGE_WEBP_SRCSET} sizes="(min-width: 1280px) 1232px, 100vw" type="image/webp" />
@@ -33,7 +33,7 @@ export function FeatureBanner() {
           )}
           <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/5" />
           <span className="absolute inset-x-6 bottom-10 flex flex-col items-center text-center text-white sm:bottom-14">
-            <span className="font-display text-3xl leading-tight sm:text-5xl">Handmade Khaprail Roof Tiles</span>
+            <span className="font-display text-3xl leading-tight sm:text-5xl">Handmade khaprail roof tiles</span>
             <span className="mt-3 max-w-xl text-sm text-white/90 sm:text-base">
               Fired clay that keeps rooms cooler in summer and weathers to a warmer colour every year.
             </span>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { supabase } from "@/lib/supabase"
+import { SITE_KEY } from "@/lib/site"
 import type { BlogPost } from "@/types/blog"
 
 interface UseBlogPostsResult {
@@ -28,10 +29,15 @@ export function useBlogPosts(): UseBlogPostsResult {
       .from("blog_posts")
       .select(COLUMNS)
       .eq("status", "published")
+      // Only this site's posts. Before the per-site migration the column does
+      // not exist and the query errors: show no posts rather than another
+      // site's articles (that would be duplicate content across domains).
+      .eq("site_key", SITE_KEY)
       .order("published_at", { ascending: false })
       .then(({ data, error: queryError }) => {
         if (cancelled) return
         if (queryError) {
+          setPosts([])
           setError(queryError.message)
         } else {
           setPosts((data ?? []) as unknown as BlogPost[])

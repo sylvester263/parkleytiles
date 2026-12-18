@@ -27,11 +27,11 @@ export function B2BBand() {
       <div className="absolute inset-0 bg-gradient-to-r from-[#0b1626] via-[#0b1626]/85 to-[#0b1626]/60" />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:py-20">
         <div>
-          <p className="text-xs font-bold tracking-[0.2em] text-primary-on-dark uppercase">For builders &amp; projects</p>
+          <p className="text-sm font-medium text-primary-on-dark">For builders &amp; projects</p>
           <h2 className="mt-3 font-display text-4xl leading-[1.08] sm:text-5xl">
-            Bulk Orders, Loaded
+            Bulk orders, loaded
             <br />
-            Direct From the Factory.
+            straight from our kiln
           </h2>
           <p className="mt-5 max-w-lg text-white/85">
             Building homes, a housing society or a commercial project? Get factory-direct clay and terracotta tiles at project rates.

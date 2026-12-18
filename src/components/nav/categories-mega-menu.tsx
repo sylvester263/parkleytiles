@@ -70,7 +70,7 @@ export function CategoriesMegaMenu({ categories, isLoading, error, triggerClassN
                     <div key={root.id} className="flex flex-col gap-2.5">
                       <NavigationMenuLink
                         render={<Link to={`/categories/${root.slug}`} />}
-                        className="w-fit rounded-none p-0 text-[0.72rem] font-bold tracking-[0.12em] text-primary uppercase hover:bg-transparent hover:underline focus:bg-transparent"
+                        className="w-fit rounded-none p-0 text-sm font-semibold text-primary hover:bg-transparent hover:underline focus:bg-transparent"
                       >
                         {root.name}
                       </NavigationMenuLink>
@@ -97,7 +97,7 @@ export function CategoriesMegaMenu({ categories, isLoading, error, triggerClassN
                   render={<Link to={`/categories/${promo.slug}`} />}
                   className="group/promo relative hidden w-60 shrink-0 self-start overflow-hidden rounded-md p-0 lg:block"
                 >
-                  <StorageImage src={promo.cover_image_url!} alt="" width={240} height={300} className="aspect-[4/5] h-auto w-full object-cover transition-transform duration-500 group-hover/promo:scale-105" />
+                  <StorageImage src={promo.cover_image_url!} alt="" width={240} height={300} className="aspect-[4/5] h-auto w-full object-cover" />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
                   <span className="absolute inset-x-4 bottom-4 flex items-center justify-between text-white">
                     <span className="font-display text-lg leading-tight">{promo.name}</span>

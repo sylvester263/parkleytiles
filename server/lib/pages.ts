@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { stat } from "node:fs/promises"
 import path from "node:path"
 import type { NextFunction, Request, Response } from "express"
-import { getSiteUrl } from "./site.js"
+import { BASE_SITE_KEY, BASE_SITE_URL, getSiteKey, getSiteUrl } from "./site.js"
 
 // Serves every HTML page (everything that is not a real static file such as
 // /assets/*, fonts or icons) with correct crawler-facing semantics:
@@ -42,7 +42,8 @@ const STATIC_ROUTES = new Set([
 const TABLE: Record<Kind, { table: string; extra: string }> = {
   products: { table: "products", extra: "" },
   categories: { table: "categories", extra: "" },
-  blog: { table: "blog_posts", extra: "&status=eq.published" },
+  // Per-site SEO: a post exists on this site only when it is this site's post.
+  blog: { table: "blog_posts", extra: `&status=eq.published&site_key=eq.${encodeURIComponent(getSiteKey())}` },
 }
 
 const POSITIVE_TTL_MS = 10 * 60 * 1000
@@ -74,6 +75,36 @@ async function slugExists(kind: Kind, slug: string): Promise<boolean | null> {
   }
 }
 
+/**
+ * Per-site SEO: does this site have its own copy of the product? Without it
+ * the page shares pakclay.com's text, so its canonical points there. Any
+ * error (e.g. the migration has not run yet) counts as "no own copy".
+ */
+const ownCopyCache = new Map<string, { own: boolean; expires: number }>()
+async function hasOwnProductCopy(slug: string): Promise<boolean> {
+  if (getSiteKey() === BASE_SITE_KEY) return true
+  const hit = ownCopyCache.get(slug)
+  if (hit && hit.expires > Date.now()) return hit.own
+  const base = process.env.VITE_SUPABASE_URL
+  const anonKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY
+  if (!base || !anonKey) return false
+  let own = false
+  try {
+    const url =
+      `${base}/rest/v1/product_site_content?select=description,products!inner(slug)` +
+      `&products.slug=eq.${encodeURIComponent(slug)}&site_key=eq.${encodeURIComponent(getSiteKey())}&description=not.is.null&limit=1`
+    const res = await fetch(url, { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` }, signal: AbortSignal.timeout(3000) })
+    if (res.ok) {
+      const rows = (await res.json()) as unknown[]
+      own = Array.isArray(rows) && rows.length > 0
+    }
+  } catch {
+    own = false
+  }
+  ownCopyCache.set(slug, { own, expires: Date.now() + POSITIVE_TTL_MS })
+  return own
+}
+
 function withQuery(pathname: string, req: Request): string {
   const i = req.originalUrl.indexOf("?")
   return i === -1 ? pathname : pathname + req.originalUrl.slice(i)
@@ -95,10 +126,11 @@ export function createPageHandler(distDir: string) {
     return shell
   }
 
-  function sendShell(res: Response, status: number, opts: { canonicalPath?: string; robots?: string } = {}): void {
+  function sendShell(res: Response, status: number, opts: { canonicalPath?: string; canonicalUrl?: string; robots?: string } = {}): void {
     let html = readShell()
-    if (opts.canonicalPath) {
-      const tag = `<link rel="canonical" href="${getSiteUrl()}${opts.canonicalPath}" />`
+    const canonical = opts.canonicalUrl || (opts.canonicalPath ? `${getSiteUrl()}${opts.canonicalPath}` : "")
+    if (canonical) {
+      const tag = `<link rel="canonical" href="${canonical}" />`
       html = html.replace("</head>", `    ${tag}\n  </head>`)
     }
     if (opts.robots) res.set("X-Robots-Tag", opts.robots)
@@ -161,6 +193,10 @@ export function createPageHandler(distDir: string) {
       const exists = await slugExists(match[1] as Kind, match[2])
       if (exists === false) {
         sendShell(res, 404, { robots: "noindex" })
+        return
+      }
+      if (match[1] === "products" && !(await hasOwnProductCopy(match[2]))) {
+        sendShell(res, 200, { canonicalUrl: `${BASE_SITE_URL}${pathname}` })
         return
       }
       sendShell(res, 200, { canonicalPath: pathname })

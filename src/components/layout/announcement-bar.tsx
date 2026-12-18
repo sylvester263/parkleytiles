@@ -17,7 +17,7 @@ export function AnnouncementBar() {
         <p className="flex items-center gap-1.5 truncate text-ink/75">
           <ClockIcon className="size-3.5 shrink-0" />
           <span>
-            Showrooms open <strong className="font-semibold text-ink">{weekday.hours}</strong> ({weekday.days}) · {CITIES}
+            Showrooms open <strong className="font-semibold text-ink">{weekday.hours}</strong> ({weekday.days}), {CITIES}
           </span>
         </p>
         <nav aria-label="Quick links" className="flex shrink-0 items-center gap-5 font-medium">
