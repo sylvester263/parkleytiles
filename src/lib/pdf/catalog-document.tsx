@@ -41,9 +41,9 @@ interface CatalogDocumentProps {
 // the removed `collections` table.)
 export function CatalogDocument({ collections }: CatalogDocumentProps) {
   return (
-    <Document title="Parkley Tiles — Full Catalog">
+    <Document title="Pak Clay Tiles — Full Catalog">
       <Page size="A4" style={styles.page}>
-        <Text style={styles.coverBrand}>Parkley Tiles</Text>
+        <Text style={styles.coverBrand}>Pak Clay Tiles</Text>
         <Text style={styles.coverTagline}>Est. 1982 · Lahore, Pakistan</Text>
         <Text style={styles.coverTitle}>Full Product Catalog</Text>
       </Page>

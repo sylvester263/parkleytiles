@@ -7,7 +7,7 @@ interface BrandMarkProps {
 }
 
 /**
- * Parkley Tiles mark — a rounded square split into four tiles, one of them
+ * Pak Clay Tiles mark — a rounded square split into four tiles, one of them
  * set off in a lighter blue, like a single tile picked out of a laid floor.
  * Placeholder lockup until the client supplies the final brand and logo.
  */
@@ -37,9 +37,9 @@ export function BrandLogo({ className, variant = "dark" }: BrandLogoProps) {
       <BrandMark className="size-10 shrink-0 sm:size-11" tone={isLight ? "inverse" : "brand"} />
       <span className="flex flex-col leading-none">
         <span className={cn("font-display text-[1.35rem] tracking-tight sm:text-[1.5rem]", isLight ? "text-white" : "text-primary")}>
-          PARKLEY
+          PAK CLAY
         </span>
-        <span className={cn("mt-1 text-xs font-medium", isLight ? "text-white/80" : "text-ink/65")}>Clay tiles, Lahore</span>
+        <span className={cn("mt-1 text-xs font-medium", isLight ? "text-white/80" : "text-ink/65")}>Tiles, Lahore</span>
       </span>
     </span>
   )

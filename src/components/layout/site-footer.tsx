@@ -7,7 +7,7 @@ import { SUB_BRANDS } from "@/lib/sub-brands"
 import { useLinkableCategories } from "@/hooks/use-linkable-categories"
 import { getCategoryChildren, getRootCategories } from "@/lib/category-tree"
 
-const COPYRIGHT = `© ${new Date().getFullYear()} Parkley Tiles, part of PAKTILES.COM. All rights reserved.`
+const COPYRIGHT = `© ${new Date().getFullYear()} Pak Clay Tiles, part of PAKTILES.COM. All rights reserved.`
 
 /**
  * Dark footer (icestoneceramica.com): brand + four link columns, then a

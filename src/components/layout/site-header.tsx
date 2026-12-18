@@ -54,7 +54,7 @@ export function SiteHeader() {
   return (
     <header className={cn("sticky top-0 z-40 bg-white transition-shadow", isScrolled && "shadow-[0_4px_18px_rgb(15_30_60/0.08)]")}>
       <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-20">
-        <Link to="/" className="shrink-0 outline-none focus-visible:ring-3 focus-visible:ring-ring/50" aria-label="Parkley Tiles home">
+        <Link to="/" className="shrink-0 outline-none focus-visible:ring-3 focus-visible:ring-ring/50" aria-label="Pak Clay Tiles home">
           <BrandLogo />
         </Link>
 

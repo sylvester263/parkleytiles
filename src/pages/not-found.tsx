@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 export function NotFound() {
   useEffect(() => {
     const previousTitle = document.title
-    document.title = "Page not found | Parkley Tiles"
+    document.title = "Page not found | Pak Clay Tiles"
     // A 404 has no canonical URL: drop any left over from the previous page.
     document.head.querySelector('link[rel="canonical"]')?.remove()
     const meta = document.createElement("meta")

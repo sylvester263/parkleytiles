@@ -35,7 +35,7 @@ export function SeoArticle() {
         <div className={cn("relative mt-8 overflow-hidden text-[0.95rem] leading-relaxed text-ink/80", !open && "max-h-[22rem]")}>
           <h3 className="text-lg font-bold text-ink">Trusted tile maker in Lahore since 1982</h3>
           <p className="mt-3">
-            Parkley Tiles makes and supplies clay roof tiles, terracotta floor and wall tiles, jali, concrete pavers and pool tiles
+            Pak Clay Tiles makes and supplies clay roof tiles, terracotta floor and wall tiles, jali, concrete pavers and pool tiles
             for homeowners, architects, contractors and builders. Visit our showrooms in Lahore and Islamabad, hold the tile in your
             hand, and take a free sample home before you decide.
           </p>
@@ -106,8 +106,8 @@ const hours = CONTACT_HOURS.map((h) => `${h.days} ${h.hours}`).join(", ")
 
 const FAQS = [
   {
-    q: "What is Parkley Tiles?",
-    a: "Parkley Tiles is a Lahore-based tile brand offering clay roof (khaprail) tiles, terracotta floor and wall tiles, jali, concrete pavers and pool tiles for homes and projects. The tiles are made in Lahore, where the workshop has been firing clay since 1982.",
+    q: "What is Pak Clay Tiles?",
+    a: "Pak Clay Tiles is a Lahore-based tile brand offering clay roof (khaprail) tiles, terracotta floor and wall tiles, jali, concrete pavers and pool tiles for homes and projects. The tiles are made in Lahore, where the workshop has been firing clay since 1982.",
   },
   {
     q: "Where are your showrooms?",

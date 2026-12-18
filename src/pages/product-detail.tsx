@@ -98,7 +98,7 @@ export function ProductDetail() {
           description:
             product.seo?.meta_description ||
             truncateAtWord(cleanText(product.description), 155) ||
-            `${product.name}${product.category_name ? ` — ${product.category_name}` : ""} from Parkley Tiles${
+            `${product.name}${product.category_name ? ` — ${product.category_name}` : ""} from Pak Clay Tiles${
               product.size ? `, size ${product.size}` : ""
             }. See photos and request a free sample.`,
           path: `/products/${product.slug}`,

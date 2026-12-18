@@ -1,4 +1,4 @@
-// Parkley Tiles's blue / slate / gray tokens (src/index.css) — react-pdf
+// Pak Clay Tiles's blue / slate / gray tokens (src/index.css) — react-pdf
 // can't read CSS variables, so the brand hex values are duplicated here.
 // Shared by every PDF document (spec sheets, the full catalog) so they read
 // as one consistent, branded set rather than drifting independently.

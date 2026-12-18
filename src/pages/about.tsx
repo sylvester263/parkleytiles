@@ -20,13 +20,13 @@ export function About() {
           <span className="rounded-full bg-badge-accent px-4 py-1 text-sm font-medium text-badge-accent-foreground">
             Est. 1982 · Lahore, Pakistan
           </span>
-          <h1 className="page-title">About Parkley Tiles</h1>
+          <h1 className="page-title">About Pak Clay Tiles</h1>
         </div>
       </section>
 
       <section className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-16 sm:px-6">
         <p className="text-lg text-muted-foreground">
-          Parkley Tiles has shaped clay roof tiles, Multani tiles, and terracotta flooring in Lahore since 1982.
+          Pak Clay Tiles has shaped clay roof tiles, Multani tiles, and terracotta flooring in Lahore since 1982.
           Every khaprail, disc, and Multani tile we fire uses the same craft the workshop was built on — made for
           real roofs and floors, not just a showroom shelf.
         </p>

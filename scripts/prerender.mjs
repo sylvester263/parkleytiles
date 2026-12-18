@@ -58,7 +58,7 @@ const DIST = path.join(ROOT, "dist")
 // VITE_SITE_URL (the same variables the server and client read); the default
 // is the live domain. (Was hardcoded to the retired *.vercel.app host, so
 // every prerendered page declared a dead domain as its canonical.)
-const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://parkleytiles.com").replace(/\/+$/, "")
+const SITE_URL = (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://pakclaytiles.com").replace(/\/+$/, "")
 
 const STATIC_ROUTES = [
   "/",

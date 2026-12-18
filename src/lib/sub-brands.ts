@@ -15,5 +15,5 @@ export const SUB_BRANDS: SubBrand[] = [
   { name: "Khaprail Tiles", url: "https://khaprailtiles.pk", isCurrent: false },
   { name: "PAKCLAY.COM", url: "https://pakclay.com", isCurrent: false },
   { name: "Clay Roof Tiles", url: "https://clayrooftiles.com.pk", isCurrent: false },
-  { name: "Parkley Tiles", url: "https://parkleytiles.com", isCurrent: true },
+  { name: "Pak Clay Tiles", url: "https://pakclaytiles.com", isCurrent: true },
 ]

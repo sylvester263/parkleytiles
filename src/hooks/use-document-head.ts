@@ -20,7 +20,7 @@ export { SITE_URL, SITE_NAME }
 const DEFAULT_OG_IMAGE = `${SITE_URL}${HERO_IMAGE_JPG}`
 
 export interface DocumentHeadOptions {
-  /** Page-specific part only — " | Parkley Tiles" is appended (unless `fullTitle`). Aim for <= ~45 chars. */
+  /** Page-specific part only — " | Pak Clay Tiles" is appended (unless `fullTitle`). Aim for <= ~45 chars. */
   title: string
   /** Use `title` exactly as given (homepage), without appending the site name. */
   fullTitle?: boolean

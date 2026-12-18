@@ -1,10 +1,10 @@
-# Parkley Tiles — storefront (parkleytiles.com, placeholder)
+# Pak Clay Tiles — storefront (pakclaytiles.com, placeholder)
 
 Fourth website for the Pak Clay / PAKTILES client. **Front end only**: it reads the **same Supabase database** as
 pakclay.com, and all content is managed in the **pakclay.com admin** (any `/admin` URL on this site forwards there).
 Products, categories, lifestyle tiles, blog posts and videos added in that admin show up here automatically.
 
-"Parkley Tiles" and `parkleytiles.com` are working names until the client confirms the real brand and domain. To
+"Pak Clay Tiles" and `pakclaytiles.com` are working names until the client confirms the real brand and domain. To
 rename: `src/lib/site.ts` (SITE_NAME / SITE_URL), `src/components/brand/brand-logo.tsx`, `src/lib/sub-brands.ts`,
 `index.html`, and `VITE_SITE_URL` in `.env`.
 

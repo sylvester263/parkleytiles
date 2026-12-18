@@ -114,5 +114,5 @@ app.use(
 app.use(createPageHandler(DIST_DIR))
 
 app.listen(PORT, () => {
-  console.log(`[server] parkleytiles listening on port ${PORT}`)
+  console.log(`[server] pakclaytiles listening on port ${PORT}`)
 })

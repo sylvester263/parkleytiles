@@ -82,7 +82,7 @@ export function MobileNav({ categories, isLoading, error, triggerClassName }: Mo
         <span className="sr-only">Open menu</span>
       </SheetTrigger>
       <SheetContent side="right" showCloseButton={false} className="w-full gap-0 p-0 sm:max-w-sm">
-        <SheetTitle className="sr-only">Parkley Tiles menu</SheetTitle>
+        <SheetTitle className="sr-only">Pak Clay Tiles menu</SheetTitle>
 
         {isSearchOpen ? (
           <>
@@ -173,7 +173,7 @@ export function MobileNav({ categories, isLoading, error, triggerClassName }: Mo
                 <XIcon />
                 <span className="sr-only">Close menu</span>
               </SheetClose>
-              <span className="font-heading text-xl font-bold text-primary">Parkley Tiles</span>
+              <span className="font-heading text-xl font-bold text-primary">Pak Clay Tiles</span>
               <Button
                 variant="ghost"
                 size="icon"

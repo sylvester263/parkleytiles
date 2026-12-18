@@ -76,14 +76,14 @@ export function CategoryDetail() {
           title: /tiles?\b/i.test(category.name) ? category.name : `${category.name} Tiles`,
           description: truncateAtWord(
             isEmptyCategory
-              ? `Browse ${category.name} at Parkley Tiles. Products for this category are being added — contact us on WhatsApp for availability.`
+              ? `Browse ${category.name} at Pak Clay Tiles. Products for this category are being added — contact us on WhatsApp for availability.`
               : hasActiveFilters || products.length === 0
-                ? `Browse ${category.name} from Parkley Tiles. Filter by type, pattern, material, finish and color, then request a free sample.`
+                ? `Browse ${category.name} from Pak Clay Tiles. Filter by type, pattern, material, finish and color, then request a free sample.`
                 : products.length === 1
-                  ? `Browse ${category.name}${parentName ? ` in our ${parentName} range` : ""}: ${products[0].name}. Request a free sample from Parkley Tiles.`
+                  ? `Browse ${category.name}${parentName ? ` in our ${parentName} range` : ""}: ${products[0].name}. Request a free sample from Pak Clay Tiles.`
                   : `Browse ${products.length} products in ${category.name}${parentName ? `, part of our ${parentName} range` : ""}, including ${joinList(
                       products.slice(0, 2).map((p) => p.name),
-                    )}. Request a free sample from Parkley Tiles.`,
+                    )}. Request a free sample from Pak Clay Tiles.`,
             155,
           ),
           path: `/categories/${category.slug}`,

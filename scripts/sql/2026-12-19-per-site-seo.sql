@@ -29,7 +29,7 @@ create table if not exists public.sites (
 insert into public.sites (key, name, domain) values
   ('pakclay',       'PAKCLAY.COM',     'pakclay.com'),
   ('clayrooftiles', 'Clay Roof Tiles', 'clayrooftiles.com.pk'),
-  ('parkley',       'Parkley Tiles',   'parkleytiles.com')
+  ('pakclaytiles',  'Pak Clay Tiles',  'pakclaytiles.com')
 on conflict (key) do nothing;
 
 alter table public.sites enable row level security;

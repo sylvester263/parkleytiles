@@ -4,13 +4,13 @@
 // live domain. A function, not a constant: index.ts loads `.env` at runtime
 // AFTER its imports are evaluated, so a module-level constant would miss it.
 export function getSiteUrl(): string {
-  return (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://parkleytiles.com").replace(/\/+$/, "")
+  return (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://pakclaytiles.com").replace(/\/+$/, "")
 }
 
 // Per-site SEO (scripts/sql/2026-12-19-per-site-seo.sql): which storefront
 // this server is. Same variable the client build reads.
 export function getSiteKey(): string {
-  return (process.env.SITE_KEY || process.env.VITE_SITE_KEY || "parkley").trim()
+  return (process.env.SITE_KEY || process.env.VITE_SITE_KEY || "pakclaytiles").trim()
 }
 export const BASE_SITE_KEY = "pakclay"
 export const BASE_SITE_URL = "https://pakclay.com"

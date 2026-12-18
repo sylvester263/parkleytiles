@@ -154,14 +154,14 @@
     --price: #14223A;
     --hero: #0B1222;
     --hero-foreground: #FFFFFF;
-    /* Parkley Tiles (2026-12, after icestoneceramica.com): pale ice-blue
+    /* Pak Clay Tiles (2026-12, after icestoneceramica.com): pale ice-blue
        section wash, light utility strip above the header. */
     --ice: #EEF4FA;
     --topbar: #EEF3F8;
 }
 
 @layer base {
-  /* Parkley polish (unslop, 2026-12-19): display headings in Google Sans at
+  /* Pak Clay Tiles polish (unslop, 2026-12-19): display headings in Google Sans at
      600 with slight negative tracking, instead of an 800 ExtraBold. */
   .font-display {
     font-weight: 600;

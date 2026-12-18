@@ -27,7 +27,7 @@ export function ShowroomsSection() {
           <h2 className="home-title text-ink uppercase">Our Showrooms</h2>
           <p className="mt-4 text-sm text-muted-foreground sm:text-base">
             See the tiles in person, compare colours side by side and talk to our team about your roof or floor —
-            visit a Parkley Tiles showroom near you.
+            visit a Pak Clay Tiles showroom near you.
           </p>
         </div>
         <div className="mb-8 flex flex-wrap items-center justify-center gap-y-2 text-sm font-medium tracking-[0.12em] uppercase">
@@ -55,7 +55,7 @@ export function ShowroomsSection() {
           </picture>
           <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-transparent" />
           <div className="absolute inset-y-0 left-0 flex max-w-lg flex-col justify-end gap-3 p-6 text-white sm:p-10">
-            <p className="font-display text-3xl leading-none uppercase sm:text-5xl">Parkley Tiles</p>
+            <p className="font-display text-3xl leading-none uppercase sm:text-5xl">Pak Clay Tiles</p>
             <p className="text-2xl font-light tracking-wide uppercase sm:text-3xl">{city}</p>
             <p className="mt-2 flex items-start gap-2 text-sm text-white/90">
               <MapPinIcon className="mt-0.5 size-4 shrink-0" />

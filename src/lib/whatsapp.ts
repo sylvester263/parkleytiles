@@ -1,9 +1,9 @@
-// Parkley Tiles' WhatsApp Business number — public contact info, not a secret.
+// Pak Clay Tiles' WhatsApp Business number — public contact info, not a secret.
 const WHATSAPP_NUMBER = "923004617715"
 
 export const WHATSAPP_DISPLAY_NUMBER = "+92 300 4617715"
 
-export const DEFAULT_WHATSAPP_MESSAGE = "Hi, I'm interested in Parkley Tiles. Could you help me choose?"
+export const DEFAULT_WHATSAPP_MESSAGE = "Hi, I'm interested in Pak Clay Tiles. Could you help me choose?"
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
