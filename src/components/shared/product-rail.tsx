@@ -37,8 +37,8 @@ interface ProductRailProps {
 const SKELETON_COUNT = 4
 
 const TONE_CLASSES: Record<NonNullable<ProductRailProps["tone"]>, string> = {
-  navy: "bg-panel-navy p-6 sm:p-8",
-  warm: "bg-panel-warm p-6 sm:p-8",
+  navy: "rounded-2xl bg-panel-navy p-6 sm:p-8",
+  warm: "rounded-2xl bg-panel-warm p-6 sm:p-8",
   none: "",
 }
 
@@ -46,9 +46,9 @@ const TONE_CLASSES: Record<NonNullable<ProductRailProps["tone"]>, string> = {
 // reference); plain outline arrows when the rail sits directly on the page
 // background instead.
 const ARROW_CLASSES: Record<NonNullable<ProductRailProps["tone"]>, string> = {
-  navy: "rounded-full",
-  warm: "rounded-full",
-  none: "rounded-full",
+  navy: "rounded-full border-transparent bg-accent text-accent-foreground hover:bg-primary-dark",
+  warm: "rounded-full border-transparent bg-accent text-accent-foreground hover:bg-primary-dark",
+  none: "",
 }
 
 // Shared horizontal-scroll product carousel — Best Sellers, New Arrivals,
@@ -84,15 +84,12 @@ export function ProductRail({
     <section className={cn(TONE_CLASSES[tone])}>
       <div className={cn("mb-6 flex items-start justify-between gap-4", align === "center" && "relative")}>
         <div className={cn("flex flex-1 flex-col gap-4", align === "center" && "items-center text-center")}>
-          {title && <h2 className="rail-title">{title}</h2>}
+          {title && <h2 className="font-heading text-4xl font-semibold text-foreground sm:text-5xl">{title}</h2>}
           {tabs}
         </div>
         <div className={cn("flex items-center gap-2", align === "center" && "absolute top-0 right-0")}>
           {hasProducts && viewAllTo && (
-            <Link
-              to={viewAllTo}
-              className="inline-flex h-10 items-center rounded-sm bg-ink px-4 text-sm font-semibold text-white outline-none hover:bg-ink/90 focus-visible:ring-3 focus-visible:ring-ring/50"
-            >
+            <Link to={viewAllTo} className="text-sm font-medium text-primary hover:underline">
               View All
             </Link>
           )}
@@ -102,7 +99,7 @@ export function ProductRail({
                 type="button"
                 variant="outline"
                 size="icon"
-                className={cn("size-10", ARROW_CLASSES[tone])}
+                className={cn("size-8", ARROW_CLASSES[tone])}
                 onClick={() => scrollBy(-320)}
               >
                 <ChevronLeftIcon className="size-4" />
@@ -112,7 +109,7 @@ export function ProductRail({
                 type="button"
                 variant="outline"
                 size="icon"
-                className={cn("size-10", ARROW_CLASSES[tone])}
+                className={cn("size-8", ARROW_CLASSES[tone])}
                 onClick={() => scrollBy(320)}
               >
                 <ChevronRightIcon className="size-4" />
@@ -125,8 +122,8 @@ export function ProductRail({
       {isLoading ? (
         <div className="flex gap-6 overflow-hidden">
           {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
-            <div key={i} className="flex w-56 shrink-0 flex-col gap-2 sm:w-64">
-              <Skeleton className="aspect-square w-full" />
+            <div key={i} className="flex w-48 shrink-0 flex-col gap-2">
+              <Skeleton className="aspect-square w-full rounded-xl" />
               <Skeleton className="h-4 w-3/4" />
             </div>
           ))}
@@ -134,7 +131,7 @@ export function ProductRail({
       ) : hasProducts ? (
         <div ref={scrollRef} className="scrollbar-fade flex snap-x gap-6 overflow-x-auto pb-2">
           {products.map((product) => (
-            <div key={product.id} className="w-56 shrink-0 snap-start sm:w-64">
+            <div key={product.id} className="w-48 shrink-0 snap-start">
               <ProductCard product={product} />
             </div>
           ))}

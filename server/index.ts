@@ -4,6 +4,7 @@ import express from "express"
 import { aiChatHandler } from "./routes/ai-chat.js"
 import { generateSummaryHandler } from "./routes/generate-summary.js"
 import { sitemapHandler } from "./routes/sitemap.js"
+import { imagesHandler } from "./routes/images.js"
 import { robotsHandler } from "./routes/robots.js"
 import { createPageHandler } from "./lib/pages.js"
 import { canonicalHostMiddleware } from "./lib/host.js"
@@ -51,6 +52,8 @@ app.use(canonicalHostMiddleware)
 
 app.all("/sitemap.xml", sitemapHandler)
 app.get("/robots.txt", robotsHandler)
+// Product and content photos on our own domain, under SEO file names.
+app.use(imagesHandler)
 
 // `express.raw()` (not `express.json()`) buffers the body without parsing
 // it — the ported handlers call `request.json()` themselves and return
@@ -111,5 +114,5 @@ app.use(
 app.use(createPageHandler(DIST_DIR))
 
 app.listen(PORT, () => {
-  console.log(`[server] khaprail-website listening on port ${PORT}`)
+  console.log(`[server] parkleytiles listening on port ${PORT}`)
 })

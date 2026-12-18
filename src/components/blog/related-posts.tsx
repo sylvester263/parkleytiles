@@ -20,7 +20,7 @@ export function RelatedPosts({ keywords }: { keywords: Set<string> }) {
 
   return (
     <section aria-labelledby="related-posts-heading" className="mt-12 border-t border-border pt-8">
-      <h2 id="related-posts-heading" className="rail-title">
+      <h2 id="related-posts-heading" className="font-heading text-3xl font-semibold">
         From the blog
       </h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2">

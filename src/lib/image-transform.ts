@@ -1,16 +1,16 @@
-// Rewrites a Supabase Storage public-object URL into its on-the-fly image
-// transformation equivalent (Storage's `/render/image/public/...` endpoint —
-// confirmed enabled on this project: a 2.2MB source PNG transforms down to
-// ~40KB at width=400/quality=75/format=webp with zero re-upload needed).
-// SEO/perf batch A (2026-09-10, see 00-PROGRESS.md) — every admin-uploaded
-// content photo (categories, products, trending tiles, offers, lifestyle
-// tiles, blog covers) is a plain pasted Storage URL with no size/format
-// control, and several are multi-MB unoptimized PNGs/JPEGs serving into a
-// ~200-400px slot. This is the general-purpose fix: it applies to every
-// current and future Storage image automatically, not just the ones this
-// batch happened to find.
+import { publicImageUrl, sizedImageUrl } from "@/lib/seo/image-names"
+
+// Turns a stored Supabase Storage photo URL into the site's own image address
+// (/images/..., see lib/seo/image-names.ts) with a size. The Express route
+// server/routes/images.ts fetches the resized file from Storage's
+// `/render/image/public/...` endpoint, so admin uploads of any size are still
+// delivered as small WebP files, as they were when pages called that endpoint
+// directly (SEO/perf batch A, 2026-09-10).
+//
+// The address WITHOUT a size is the one Google should index: it is the
+// `src` of every <img>, the sitemap entry and the JSON-LD image. Sized variants
+// only appear in `srcset`, so each photo has a single indexable URL.
 const STORAGE_OBJECT_PATH = "/storage/v1/object/public/"
-const STORAGE_RENDER_PATH = "/storage/v1/render/image/public/"
 
 export function isSupabaseStorageUrl(url: string): boolean {
   return url.includes(STORAGE_OBJECT_PATH)
@@ -32,15 +32,14 @@ export interface ImageTransformOptions {
 /** Caller should check `isSupabaseStorageUrl(url)` first — non-Storage URLs (local bundled assets, external links) are returned unchanged. */
 export function transformStorageImage(url: string, options: ImageTransformOptions): string {
   if (!isSupabaseStorageUrl(url)) return url
-  const rendered = url.replace(STORAGE_OBJECT_PATH, STORAGE_RENDER_PATH)
-  const params = new URLSearchParams()
   // Requests slightly above the CSS display size (2x) so the image still
   // reads sharply on high-DPI ("Retina") phone/laptop screens.
   const scale = options.exactPixels ? 1 : 2
-  params.set("width", String(Math.round(options.width * scale)))
-  if (options.height) params.set("height", String(Math.round(options.height * scale)))
-  params.set("quality", String(options.quality ?? 75))
-  params.set("resize", options.resize ?? "cover")
-  if (options.format) params.set("format", options.format)
-  return `${rendered}?${params.toString()}`
+  return sizedImageUrl(publicImageUrl(url), {
+    width: Math.round(options.width * scale),
+    height: options.height ? Math.round(options.height * scale) : undefined,
+    quality: options.quality ?? 75,
+    resize: options.resize ?? "cover",
+    webp: options.format === "webp",
+  })
 }
