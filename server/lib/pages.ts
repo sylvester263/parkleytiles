@@ -24,6 +24,21 @@ import { getSiteUrl } from "./site.js"
 
 type Kind = "products" | "categories" | "blog"
 
+// Every fixed route in src/App.tsx (keep in sync with scripts/prerender.mjs).
+const STATIC_ROUTES = new Set([
+  "/about",
+  "/categories",
+  "/products",
+  "/search",
+  "/new-arrivals",
+  "/best-sellers",
+  "/videos",
+  "/downloads",
+  "/blog",
+  "/contact",
+  "/tile-calculator",
+])
+
 const TABLE: Record<Kind, { table: string; extra: string }> = {
   products: { table: "products", extra: "" },
   categories: { table: "categories", extra: "" },
@@ -130,6 +145,14 @@ export function createPageHandler(distDir: string) {
       } catch {
         // not prerendered — fall through
       }
+    }
+
+    // A fixed app route (About, Contact, Tile Calculator …) that was not
+    // prerendered — e.g. the host's build server could not start Chrome for
+    // scripts/prerender.mjs. Serve the shell with a 200 instead of a 404.
+    if (STATIC_ROUTES.has(pathname)) {
+      sendShell(res, 200, { canonicalPath: pathname, robots: pathname === "/search" ? "noindex, follow" : undefined })
+      return
     }
 
     // A real-looking dynamic URL that was not prerendered: verify it live.
