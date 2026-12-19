@@ -1,145 +1,94 @@
 import { useMemo } from "react"
 import { useLinkableCategories } from "@/hooks/use-linkable-categories"
-import { useCategoryCoverFallbacks } from "@/hooks/use-category-cover-fallbacks"
 import { useLifestyleTiles } from "@/hooks/use-lifestyle-tiles"
-import { useCategoryLinkResolver } from "@/hooks/use-category-link-resolver"
-import { getDescendantCategoryIds, getRootCategories } from "@/lib/category-tree"
-import { categoryImage, ThreeUpSection, type ThreeUpCard } from "./three-up"
+import { facetImage, facetOptions, useCatalog, type CatalogProduct } from "@/hooks/use-catalog"
+import type { FacetKey } from "@/lib/facets"
+import { ThreeUpSection, type ThreeUpCard } from "./three-up"
 import type { Category } from "@/types/category"
 
-/** "Explore Categories" — every root category that has products, three big photos per view. */
+// The three home grids link to the same facet pages as the nav, exactly as
+// icestoneceramica.com does (Floor Tiles → /floor-tiles, Kitchen → /room/
+// kitchen-tiles, Hexagon → /design/hexagon-tiles). Only values that have
+// tiles appear; photos are the category's cover when one matches the
+// title, else a real product photo from inside the page.
+
+function cardsFor(
+  products: CatalogProduct[],
+  key: FacetKey,
+  imageFor: (slug: string, title: string) => string | null,
+): ThreeUpCard[] {
+  return facetOptions(products, key).map((o) => ({
+    id: `${key}-${o.def.slug}`,
+    title: o.def.title,
+    subtitle: `${o.count} ${o.count === 1 ? "tile" : "tiles"}`,
+    image: imageFor(o.def.slug, o.def.title) ?? facetImage(products, key, o.def.slug),
+    alt: o.def.title,
+    to: o.path,
+  }))
+}
+
+function coverByName(categories: Category[]) {
+  const map = new Map<string, string>()
+  for (const c of categories) if (c.cover_image_url) map.set(c.name.toLowerCase(), c.cover_image_url)
+  return (title: string) => map.get(title.toLowerCase()) ?? null
+}
+
+/** "Explore categories": floor, wall, roof, then each material. */
 export function ExploreCategories() {
-  const { categories, allCategories, isLoading } = useLinkableCategories()
-  const { covers, isLoading: coversLoading } = useCategoryCoverFallbacks()
-  const cards = useMemo<ThreeUpCard[]>(
-    () =>
-      getRootCategories(categories).map((c) => ({
-        id: c.id,
-        title: c.name,
-        image: categoryImage(allCategories, c, covers),
-        alt: c.name,
-        to: `/categories/${c.slug}`,
-      })),
-    [categories, allCategories, covers],
-  )
+  const { products, isLoading } = useCatalog()
+  const { allCategories } = useLinkableCategories()
+  const cards = useMemo(() => {
+    const cover = coverByName(allCategories)
+    return [...cardsFor(products, "space", (_, t) => cover(t)), ...cardsFor(products, "material", (_, t) => cover(t))]
+  }, [products, allCategories])
   return (
     <ThreeUpSection
       title="Explore categories"
       intro="Clay, terracotta, concrete and stone tiles for roofs, floors, walls and outdoor spaces."
       cards={cards}
-      isLoading={isLoading || coversLoading}
-      viewAllTo="/categories"
+      isLoading={isLoading}
+      viewAllTo="/tiles"
       tinted
     />
   )
 }
 
-// Room / space words used to pick "space" categories out of the live tree:
-// the first level under each root (Kitchen Wall Tiles, Bathroom Floor Tiles,
-// Outdoor Floor Tiles, Swimming Pool Tiles …), so material variants below
-// them (Terracotta Kitchen Wall Tiles …) don't repeat the same room.
-const SPACE_PATTERN = /\b(kitchen|bathroom|living room|bedroom|outdoor|pool|roof|courtyard|terrace|garden|parking)\b/i
-
-/**
- * "Shop Tiles for Every Space": the admin-curated lifestyle tiles first
- * (editable in the pakclay.com admin), then every room-named category that
- * has products, so the row always reflects the real catalogue.
- */
+/** "Shop tiles for every space": one card per room, admin lifestyle photos first. */
 export function ShopForEverySpace() {
+  const { products, isLoading } = useCatalog()
   const { tiles, isLoading: lifestyleLoading } = useLifestyleTiles()
-  const { categories, allCategories, isLoading } = useLinkableCategories()
-  const { covers, isLoading: coversLoading } = useCategoryCoverFallbacks()
-  const resolveLink = useCategoryLinkResolver()
-
-  const cards = useMemo<ThreeUpCard[]>(() => {
-    const seen = new Set<string>()
-    const out: ThreeUpCard[] = []
-    const push = (card: ThreeUpCard) => {
-      // Admin tiles that point at an empty category resolve to /categories: skip those.
-      if (card.to === "/categories" || seen.has(card.to)) return
-      seen.add(card.to)
-      out.push(card)
-    }
-    for (const t of tiles) push({ id: `l-${t.id}`, title: t.caption, image: t.image_url, alt: t.image_alt_text || t.caption, to: resolveLink(t.link_url) })
-    const rootIds = new Set(getRootCategories(categories).map((c) => c.id))
-    for (const c of categories) {
-      if (!c.parent_id || !rootIds.has(c.parent_id) || !SPACE_PATTERN.test(c.name)) continue
-      push({ id: c.id, title: c.name, image: categoryImage(allCategories, c, covers), alt: c.name, to: `/categories/${c.slug}` })
-    }
-    return out
-  }, [tiles, categories, allCategories, covers, resolveLink])
-
+  const { allCategories } = useLinkableCategories()
+  const cards = useMemo(() => {
+    const cover = coverByName(allCategories)
+    return cardsFor(products, "room", (slug, title) => {
+      const word = slug.replace(/-/g, " ").replace("rooftop", "roof")
+      const lifestyle = tiles.find((t) => t.caption.toLowerCase().includes(word))
+      return lifestyle?.image_url ?? cover(title)
+    })
+  }, [products, tiles, allCategories])
   return (
     <ThreeUpSection
       title="Shop tiles for every space"
       intro="Kitchens, bathrooms, living rooms, outdoor floors and pools: start from the room you're finishing."
       cards={cards}
-      isLoading={lifestyleLoading || isLoading || coversLoading}
-      viewAllTo="/categories"
+      isLoading={isLoading || lifestyleLoading}
+      viewAllTo="/tiles"
     />
   )
 }
 
-// The looks a buyer shops by. Each card links to the one category that holds
-// every match (e.g. Concrete Outdoor Floor Tiles holds Otti + Pavers), or to
-// a site search for the look word when matches are spread across the tree.
-const LOOKS: { title: string; pattern: RegExp; exclude?: RegExp; query: string }[] = [
-  { title: "Terracotta", pattern: /terracotta/i, exclude: /jali/i, query: "terracotta" },
-  { title: "Khaprail", pattern: /khaprail/i, query: "khaprail" },
-  { title: "Mosaic", pattern: /mosaic/i, query: "mosaic" },
-  { title: "Jali", pattern: /jali/i, query: "jali" },
-  { title: "Concrete & Pavers", pattern: /concrete|otti|paver/i, query: "concrete" },
-  { title: "Stone", pattern: /\bstone\b/i, query: "stone" },
-  { title: "Marble & Granite", pattern: /marble|granite/i, query: "marble" },
-  { title: "Pool", pattern: /pool/i, query: "pool" },
-]
-
-/**
- * "Shop by Design": tile looks (terracotta, khaprail, mosaic, jali,
- * concrete, stone, marble, pool) that exist in the catalogue right now,
- * each with a real product photo from inside the look.
- */
+/** "Shop by design": square, hexagon, mosaic, jali, khaprail and every other look with tiles. */
 export function ShopByDesign() {
-  const { categories, allCategories, isLoading } = useLinkableCategories()
-  const { covers, isLoading: coversLoading } = useCategoryCoverFallbacks()
-
-  const cards = useMemo<ThreeUpCard[]>(() => {
-    const out: ThreeUpCard[] = []
-    for (const look of LOOKS) {
-      const matches = categories.filter((c) => look.pattern.test(c.name) && !(look.exclude && look.exclude.test(c.name)))
-      if (matches.length === 0) continue
-      const container = matches.find((m) => {
-        const ids = new Set(getDescendantCategoryIds(allCategories, m.id))
-        return matches.every((x) => ids.has(x.id))
-      })
-      const image = (container ? categoryImage(allCategories, container, covers) : null) ?? firstImage(matches, allCategories, covers)
-      out.push({
-        id: `look-${look.query}`,
-        title: look.title,
-        image,
-        alt: `${look.title} tiles`,
-        to: container ? `/categories/${container.slug}` : `/search?q=${encodeURIComponent(look.query)}`,
-      })
-    }
-    return out
-  }, [categories, allCategories, covers])
-
+  const { products, isLoading } = useCatalog()
+  const cards = useMemo(() => cardsFor(products, "design", () => null), [products])
   return (
     <ThreeUpSection
       title="Shop by design"
-      intro="Pick the look first: terracotta, khaprail, mosaic, jali, concrete and stone."
+      intro="Pick the look first: hexagon, mosaic, jali, khaprail, brick and stone cladding."
       cards={cards}
-      isLoading={isLoading || coversLoading}
-      viewAllTo="/products"
+      isLoading={isLoading}
+      viewAllTo="/tiles"
       tinted
     />
   )
-}
-
-function firstImage(list: Category[], all: Category[], covers: Map<string, string>): string | null {
-  for (const c of list) {
-    const img = categoryImage(all, c, covers)
-    if (img) return img
-  }
-  return null
 }

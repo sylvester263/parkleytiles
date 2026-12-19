@@ -1,5 +1,5 @@
 import { lazy } from "react"
-import { BrowserRouter, Route, Routes } from "react-router-dom"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom"
 import { ScrollToTop } from "@/components/layout/scroll-to-top"
 import { SiteLayout } from "@/components/layout/site-layout"
 import { Home } from "@/pages/home"
@@ -25,7 +25,6 @@ import { Home } from "@/pages/home"
 const NotFound = lazy(() => import("@/pages/not-found").then((m) => ({ default: m.NotFound })))
 const CategoriesIndex = lazy(() => import("@/pages/categories-index").then((m) => ({ default: m.CategoriesIndex })))
 const CategoryDetail = lazy(() => import("@/pages/category-detail").then((m) => ({ default: m.CategoryDetail })))
-const ProductsListing = lazy(() => import("@/pages/products-listing").then((m) => ({ default: m.ProductsListing })))
 const SearchResults = lazy(() => import("@/pages/search-results").then((m) => ({ default: m.SearchResults })))
 const ProductDetail = lazy(() => import("@/pages/product-detail").then((m) => ({ default: m.ProductDetail })))
 const NewArrivals = lazy(() => import("@/pages/new-arrivals").then((m) => ({ default: m.NewArrivals })))
@@ -36,6 +35,7 @@ const Videos = lazy(() => import("@/pages/videos").then((m) => ({ default: m.Vid
 const Downloads = lazy(() => import("@/pages/downloads").then((m) => ({ default: m.Downloads })))
 const BlogIndex = lazy(() => import("@/pages/blog-index").then((m) => ({ default: m.BlogIndex })))
 const TileCalculatorPage = lazy(() => import("@/pages/tile-calculator").then((m) => ({ default: m.TileCalculatorPage })))
+const FacetListing = lazy(() => import("@/pages/facet-listing").then((m) => ({ default: m.FacetListing })))
 const BlogPost = lazy(() => import("@/pages/blog-post").then((m) => ({ default: m.BlogPost })))
 
 // This storefront shares pakclay.com's Supabase database and admin
@@ -58,7 +58,15 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/categories" element={<CategoriesIndex />} />
           <Route path="/categories/:slug" element={<CategoryDetail />} />
-          <Route path="/products" element={<ProductsListing />} />
+          <Route path="/products" element={<Navigate to="/tiles" replace />} />
+          <Route path="/tiles" element={<FacetListing />} />
+          {["floor", "wall", "roof"].map((s) => (
+            <Route key={s} path={`/${s}-tiles`} element={<FacetListing />} />
+          ))}
+          {["room", "material", "size", "finish", "design", "color"].map((d) => (
+            <Route key={d} path={`/${d}/:value`} element={<FacetListing />} />
+          ))}
+
           <Route path="/products/:slug" element={<ProductDetail />} />
           <Route path="/search" element={<SearchResults />} />
           <Route path="/new-arrivals" element={<NewArrivals />} />

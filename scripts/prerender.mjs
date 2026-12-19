@@ -64,7 +64,7 @@ const STATIC_ROUTES = [
   "/",
   "/about",
   "/categories",
-  "/products",
+  "/tiles",
   "/new-arrivals",
   "/best-sellers",
   "/videos",

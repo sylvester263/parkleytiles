@@ -33,16 +33,13 @@ export function MobileTabBar() {
   const filtersDrawerOpen = location.hash === MOBILE_FILTERS_HASH
   if (categoryDrawerOpen || filtersDrawerOpen || chatPanelOpen) return null
 
+  // Filters live on each tile page now; from anywhere else this opens All tiles.
   function handleFiltersTap() {
-    if (location.pathname === "/products") {
-      navigate(`${location.pathname}${location.search}${MOBILE_FILTERS_HASH}`, { replace: true })
-    } else {
-      navigate(`/products${MOBILE_FILTERS_HASH}`)
-    }
+    navigate("/tiles")
   }
 
   const isHome = location.pathname === "/"
-  const isProducts = location.pathname === "/products"
+  const isProducts = location.pathname === "/tiles"
   const isCatalog = location.pathname === "/downloads"
   const isContact = location.pathname === "/contact"
 
@@ -56,7 +53,7 @@ export function MobileTabBar() {
         <TabLink to="/" label="Home" isActive={isHome}>
           <HomeIcon className="size-5" />
         </TabLink>
-        <TabButton label="Filters" isActive={isProducts} onClick={handleFiltersTap}>
+        <TabButton label="All tiles" isActive={isProducts} onClick={handleFiltersTap}>
           <SlidersHorizontalIcon className="size-5" />
         </TabButton>
 

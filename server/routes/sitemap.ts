@@ -2,6 +2,7 @@ import { createClient } from "@supabase/supabase-js"
 import type { Request as ExpressRequest, Response as ExpressResponse } from "express"
 import { sendFetchResponse } from "../lib/fetch-adapter.js"
 import { BASE_SITE_KEY, getSiteKey, getSiteUrl } from "../lib/site.js"
+import { facetCounts, facetPaths } from "../lib/facet-index.js"
 
 // Express route handler for GET /sitemap.xml.
 //
@@ -28,7 +29,7 @@ const STATIC_ENTRIES: SitemapEntry[] = [
   { path: "/" },
   { path: "/about" },
   { path: "/categories" },
-  { path: "/products" },
+  { path: "/tiles" },
   { path: "/new-arrivals" },
   { path: "/best-sellers" },
   { path: "/videos" },
@@ -89,6 +90,9 @@ async function buildSitemapXml(): Promise<string> {
       seen.add(id)
       return (direct.get(id) ?? 0) + (children.get(id) ?? []).reduce((sum, child) => sum + total(child, seen), 0)
     }
+
+    const counts = await facetCounts()
+    if (counts) for (const path of facetPaths(counts)) entries.push({ path })
 
     for (const c of categories ?? []) {
       if (products && total(c.id) === 0) continue

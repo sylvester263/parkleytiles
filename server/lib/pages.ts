@@ -3,6 +3,8 @@ import { stat } from "node:fs/promises"
 import path from "node:path"
 import type { NextFunction, Request, Response } from "express"
 import { BASE_SITE_KEY, BASE_SITE_URL, getSiteKey, getSiteUrl } from "./site.js"
+import { facetCounts } from "./facet-index.js"
+import { parseFacetPath } from "../../src/lib/facets.js"
 
 // Serves every HTML page (everything that is not a real static file such as
 // /assets/*, fonts or icons) with correct crawler-facing semantics:
@@ -28,7 +30,7 @@ type Kind = "products" | "categories" | "blog"
 const STATIC_ROUTES = new Set([
   "/about",
   "/categories",
-  "/products",
+  "/tiles",
   "/search",
   "/new-arrivals",
   "/best-sellers",
@@ -159,6 +161,12 @@ export function createPageHandler(distDir: string) {
       return
     }
 
+    // The old listing moved to the Icestone-style /tiles page.
+    if (pathname === "/products") {
+      res.redirect(301, withQuery("/tiles", req))
+      return
+    }
+
     // Admin: the SPA shell, never indexed.
     if (pathname === "/admin" || pathname.startsWith("/admin/")) {
       sendShell(res, 200, { robots: "noindex, nofollow" })
@@ -184,6 +192,21 @@ export function createPageHandler(distDir: string) {
     // scripts/prerender.mjs. Serve the shell with a 200 instead of a 404.
     if (STATIC_ROUTES.has(pathname)) {
       sendShell(res, 200, { canonicalPath: pathname, robots: pathname === "/search" ? "noindex, follow" : undefined })
+      return
+    }
+
+    // A facet page (/floor-tiles, /room/kitchen-tiles, /size/6x6-tiles …):
+    // a known value with at least one tile is a page; filtered views
+    // (?size=…) are noindex, like any faceted listing.
+    const facet = parseFacetPath(pathname)
+    if (facet) {
+      const counts = await facetCounts()
+      if (counts && !counts.get(`${facet.key}:${facet.slug}`)) {
+        sendShell(res, 404, { robots: "noindex" })
+        return
+      }
+      const filtered = req.originalUrl.includes("?") && /[?&](space|room|material|size|finish|design|colour)=/.test(req.originalUrl)
+      sendShell(res, 200, { canonicalPath: pathname, robots: filtered ? "noindex, follow" : undefined })
       return
     }
 

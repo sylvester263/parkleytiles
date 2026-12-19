@@ -4,19 +4,22 @@ import { BrandLogo } from "@/components/brand/brand-logo"
 import { CONTACT_EMAIL, CONTACT_HOURS, CONTACT_LOCATIONS, CONTACT_PHONES } from "@/lib/contact-info"
 import { SOCIAL_LINKS } from "@/lib/social-links"
 import { SUB_BRANDS } from "@/lib/sub-brands"
-import { useLinkableCategories } from "@/hooks/use-linkable-categories"
-import { getCategoryChildren, getRootCategories } from "@/lib/category-tree"
+import { facetOptions, useCatalog } from "@/hooks/use-catalog"
+import { DIMENSION_BY_KEY, type FacetKey } from "@/lib/facets"
+
+const INDEX_GROUPS: FacetKey[] = ["space", "room", "material", "size", "design", "colour"]
 
 const COPYRIGHT = `© ${new Date().getFullYear()} Pak Clay Tiles, part of PAKTILES.COM. All rights reserved.`
 
 /**
  * Dark footer (icestoneceramica.com): brand + four link columns, then a
- * "Browse all tiles" index of every category that has products, grouped
- * under its root category. Fully data-driven from the shared database.
+ * "Browse all tiles" index of every tile page (space, area, material, size,
+ * design, colour), built from the shared catalogue so it never lists an
+ * empty page.
  */
 export function SiteFooter() {
-  const { categories } = useLinkableCategories()
-  const roots = getRootCategories(categories)
+  const { products } = useCatalog()
+  const groups = INDEX_GROUPS.map((key) => ({ key, options: facetOptions(products, key) })).filter((g) => g.options.length > 0)
 
   return (
     <footer className="mt-auto bg-navy text-white/75">
@@ -71,7 +74,7 @@ export function SiteFooter() {
 
           <FooterColumn title="Useful Links">
             <Link to="/about" className="hover:text-white">About Us</Link>
-            <Link to="/products" className="hover:text-white">All Tiles</Link>
+            <Link to="/tiles" className="hover:text-white">All Tiles</Link>
             <Link to="/new-arrivals" className="hover:text-white">New Arrivals</Link>
             <Link to="/blog" className="hover:text-white">Blog</Link>
             <Link to="/videos" className="hover:text-white">Videos</Link>
@@ -100,31 +103,22 @@ export function SiteFooter() {
           </FooterColumn>
         </div>
 
-        {roots.length > 0 && (
+        {groups.length > 0 && (
           <div className="mt-12 border-t border-white/10 pt-10">
             <p className="text-sm font-medium text-primary-on-dark">Browse all tiles</p>
-            <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-              {roots.map((root) => {
-                const children = getCategoryChildren(categories, root.id)
-                return (
-                  <div key={root.id}>
-                    <Link to={`/categories/${root.slug}`} className="text-sm font-bold text-white hover:underline">
-                      {root.name}
-                    </Link>
-                    {children.length > 0 && (
-                      <ul className="mt-3 space-y-2 text-[0.82rem]">
-                        {children.map((child) => (
-                          <li key={child.id}>
-                            <Link to={`/categories/${child.slug}`} className="hover:text-white">
-                              {child.name}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                )
-              })}
+            <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+              {groups.map((g) => (
+                <div key={g.key}>
+                  <p className="text-sm font-semibold text-white">{DIMENSION_BY_KEY[g.key].menuLabel.replace(/^Tiles by /, "By ")}</p>
+                  <ul className="mt-3 space-y-2 text-[0.82rem]">
+                    {g.options.slice(0, 12).map((o) => (
+                      <li key={o.def.slug}>
+                        <Link to={o.path} className="hover:text-white">{o.def.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
           </div>
         )}
