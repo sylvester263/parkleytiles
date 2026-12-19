@@ -97,7 +97,7 @@ function MenuColumn({ title, options, columns = 1 }: { title: string; options: F
   if (options.length === 0) return null
   return (
     <div className="min-w-0">
-      <p className="mb-3 text-sm font-semibold text-primary">{title}</p>
+      <p className="mb-3 text-sm font-semibold whitespace-nowrap text-primary">{title}</p>
       <ul className={columns === 2 ? "grid grid-cols-2 gap-x-8 gap-y-2" : "flex flex-col gap-2"}>
         {options.map((o) => (
           <li key={o.def.slug}>
